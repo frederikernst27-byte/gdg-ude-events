@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Weiterleitung · GDG on Campus UDE</title>
+  <!-- Redirect hop for QR codes: count the scan, then go straight to the sign-up page. -->
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box;
+      background: #f8f9fa; color: #3c4043; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; }
+    .dots { display: inline-flex; gap: 6px; margin-bottom: 14px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; animation: b 1s infinite ease-in-out; }
+    .dots i:nth-child(1) { background: #4285f4; } .dots i:nth-child(2) { background: #ea4335; animation-delay: .15s; }
+    .dots i:nth-child(3) { background: #fbbc04; animation-delay: .3s; } .dots i:nth-child(4) { background: #34a853; animation-delay: .45s; }
+    @keyframes b { 50% { transform: translateY(-6px); } }
+    @media (prefers-reduced-motion: reduce) { .dots i { animation: none; } }
+    a { color: #1a73e8; }
+    p { margin: 0 0 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p>Du wirst zur Anmeldung weitergeleitet …</p>
+    <p><a id="go" href="https://gdg.community.dev/gdg-on-campus-university-of-duisburg-essen-essen-germany/">Weiter, falls nichts passiert</a></p>
+  </main>
+  <script type="module" src="go.js"></script>
+</body>
+</html>

@@ -57,7 +57,7 @@ function render() {
   const s = state.stats;
   const t = s.totals;
   $("#k-views").textContent = nf.format(t.views);
-  $("#k-views-sub").textContent = `in den letzten ${s.days} Tagen`;
+  $("#k-views-sub").textContent = t.redirects ? `davon ${nf.format(t.redirects)} direkt per QR weitergeleitet` : `in den letzten ${s.days} Tagen`;
   $("#k-visitors").textContent = nf.format(t.visitors);
   $("#k-register").textContent = nf.format(t.register);
   $("#k-conv").textContent = pct(t.registered_visitors, t.visitors);
@@ -153,7 +153,7 @@ function drawChart(points) {
   const x = (i) => m.left + (points.length === 1 ? iw / 2 : (i / (points.length - 1)) * iw);
   const y = (v) => m.top + ih - (v / yMax) * ih;
 
-  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `Aufrufe und Anmelde-Klicks pro Tag, letzte ${points.length} Tage` });
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `Aufrufe und Weiterleitungen zur Anmeldung pro Tag, letzte ${points.length} Tage` });
 
   const grid = svgEl("g", { class: "grid" });
   const axis = svgEl("g", { class: "axis" });
@@ -185,7 +185,7 @@ function drawChart(points) {
   const last = points.length - 1;
   const ends = [
     { key: "views", name: "Aufrufe", color: "var(--views)" },
-    { key: "register", name: "Anmelde-Klicks", color: "var(--register)" },
+    { key: "register", name: "Zur Anmeldung", color: "var(--register)" },
   ].map((s) => ({ ...s, cy: y(points[last][s.key]), v: points[last][s.key] }));
   for (const e of ends) svg.append(svgEl("circle", { cx: x(last), cy: e.cy, r: 4, fill: e.color, stroke: "#fff", "stroke-width": 2 }));
   if (m.right > 40) {
@@ -222,7 +222,7 @@ function drawChart(points) {
     cross.setAttribute("visibility", "visible");
     tip.innerHTML = `<strong>${longFmt.format(p.date)}</strong>
       <div><span class="sw" style="background:var(--views)"></span>Aufrufe: ${nf.format(p.views)}</div>
-      <div><span class="sw" style="background:var(--register)"></span>Anmelde-Klicks: ${nf.format(p.register)}</div>`;
+      <div><span class="sw" style="background:var(--register)"></span>Zur Anmeldung: ${nf.format(p.register)}</div>`;
     tip.hidden = false;
     const panel = box.parentElement.getBoundingClientRect();
     const left = rect.left - panel.left + (x(i) / W) * rect.width;

@@ -14,6 +14,7 @@ Keine zweite Community-Seite, sondern nur der kürzeste Weg vom Plakat zur Anmel
 | `/` | immer das **nächste** Event (fester QR-Code, nie austauschen) |
 | `/?e=devfest` | genau dieses Event (Slug aus `events.config.js` oder die Event-ID) |
 | `…&src=plakat-mensa` | Herkunft fürs Tracking (welches Plakat / welcher Kanal) |
+| `/go.html?e=devfest&src=plakat-mensa` | **QR-Weiterleitung:** zählt den Scan und leitet sofort zur Anmeldeseite auf gdg.community.dev weiter (ohne `e` → nächstes Event) |
 
 - **Daten:** Titel, Datum, Ort, Bild und Anmelde-Link kommen automatisch von gdg.community.dev
   (öffentliche API, live im Browser; `data/gdg.json` ist der Fallback und wird alle 6 h per GitHub Action aktualisiert).
@@ -36,11 +37,11 @@ In [`events.config.js`](events.config.js) unter `events`, Schlüssel = Event-ID 
 },
 ```
 
-Ohne Eintrag nimmt die Seite einfach Titel und Kurzbeschreibung des Events.
+Ohne Eintrag nimmt die Seite einfach Titel und Kurzbeschreibung des Events. Mit `url: "https://gdg.community.dev/events/details/…"` springt die QR-Weiterleitung für dieses Event sofort dorthin, ohne erst die Eventdaten zu laden.
 
 ## Statistiken & Tracking
 
-**Dashboard** (`dashboard.html`): Aufrufe, Besucher, Anmelde-Klicks und Conversion für 7 / 30 / 90 Tage,
+**Dashboard** (`dashboard.html`): Aufrufe, Besucher, „Zur Anmeldung“ (Klicks + direkte QR-Weiterleitungen) und Conversion für 7 / 30 / 90 Tage,
 Verlauf pro Tag und Tabellen nach Quelle (QR-Code / Plakat), Event und „Mehr von uns“-Links.
 Aus jeder Quellen-Zeile kommt man mit einem Klick zum passenden QR-Code. Umgekehrt zeigt das QR-Tool
 unter jedem Code dessen Zahlen der letzten 30 Tage.
@@ -76,6 +77,7 @@ Die Landingpage schickt jedes Ereignis als JSON per `POST` an `trackingEndpoint`
 | `register_click` | Klick auf „Kostenlos anmelden“ | `event_id` |
 | `more_event_click` | Klick auf ein weiteres Event | `event_id` |
 | `more_link_click` | Community / Instagram / Linktree / Logo | `target` |
+| `redirect` | Scan eines Direkt-QR-Codes (`go.html`) | `event_id`, `mode` – zählt im Dashboard als Aufruf **und** als „Zur Anmeldung“ |
 
 `session` ist eine zufällige ID pro Browser-Tab (sessionStorage). Mit `?debug` in der URL werden alle Ereignisse in der Konsole ausgegeben.
 Vergleich mit dem Linktree: Linktree-Link auf `…/?src=linktree` setzen und Plakate mit eigenen `src`-Werten erzeugen.

@@ -3,7 +3,7 @@
 // and only our own origins are accepted.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const NAMES = new Set(["page_view", "register_click", "more_event_click", "more_link_click"]);
+const NAMES = new Set(["page_view", "register_click", "more_event_click", "more_link_click", "redirect"]);
 const ALLOWED_ORIGIN = /^(https:\/\/frederikernst27-byte\.github\.io|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/;
 
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {

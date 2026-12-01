@@ -24,6 +24,8 @@ export const CONFIG = {
   //   kicker: small label above the hook
   //   hook:   the big headline
   //   text:   one or two sentences under it
+  //   url:    sign-up link for the QR redirect (go.html); optional, the event's
+  //           own link from gdg.community.dev is used otherwise
   events: {
     134899: {
       slug: "digital-twins",
@@ -33,6 +35,7 @@ export const CONFIG = {
     },
     135836: {
       slug: "devfest",
+      url: "https://gdg.community.dev/events/details/google-gdg-on-campus-university-of-duisburg-essen-essen-germany-presents-dev-fest/",
       kicker: "DevFest 2026",
       hook: "Ein Nachmittag voller Tech, Talks und Community",
       text: "Unser DevFest an der UDE. Das Programm kommt bald – sichere dir jetzt schon deinen Platz.",

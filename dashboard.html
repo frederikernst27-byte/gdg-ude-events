@@ -43,8 +43,8 @@
     <section class="kpis" aria-label="Kennzahlen">
       <div class="kpi"><span class="kpi-label">Aufrufe</span><strong class="kpi-value" id="k-views">–</strong><span class="kpi-sub" id="k-views-sub"></span></div>
       <div class="kpi"><span class="kpi-label">Besucher</span><strong class="kpi-value" id="k-visitors">–</strong><span class="kpi-sub">einzelne Browser-Tabs</span></div>
-      <div class="kpi"><span class="kpi-label">Anmelde-Klicks</span><strong class="kpi-value" id="k-register">–</strong><span class="kpi-sub">Weiterleitung zu gdg.community.dev</span></div>
-      <div class="kpi"><span class="kpi-label">Conversion</span><strong class="kpi-value" id="k-conv">–</strong><span class="kpi-sub">Besucher, die auf „Anmelden“ klicken</span></div>
+      <div class="kpi"><span class="kpi-label">Zur Anmeldung</span><strong class="kpi-value" id="k-register">–</strong><span class="kpi-sub">Klick auf „Anmelden“ oder direkt per QR-Code</span></div>
+      <div class="kpi"><span class="kpi-label">Conversion</span><strong class="kpi-value" id="k-conv">–</strong><span class="kpi-sub">Besucher, die zur Anmeldung gehen</span></div>
     </section>
 
     <section class="panel" aria-labelledby="chart-title">
@@ -52,7 +52,7 @@
         <h2 id="chart-title">Verlauf pro Tag</h2>
         <ul class="legend" role="list">
           <li><span class="sw sw-views"></span>Aufrufe</li>
-          <li><span class="sw sw-register"></span>Anmelde-Klicks</li>
+          <li><span class="sw sw-register"></span>Zur Anmeldung</li>
         </ul>
       </div>
       <div class="chart" id="chart"></div>
@@ -66,7 +66,7 @@
       </div>
       <p class="panel-note">Jeder QR-Code mit „Wo hängt der Code?“ bekommt hier eine eigene Zeile. <code>direct</code> = ohne Quelle geöffnet, <code>linktree</code> = über <code>?src=linktree</code>.</p>
       <div class="table-wrap"><table class="data">
-        <thead><tr><th scope="col">Quelle</th><th scope="col" class="num">Aufrufe</th><th scope="col" class="num">Besucher</th><th scope="col" class="num">Anmelde-Klicks</th><th scope="col" class="num">Conversion</th><th scope="col"><span class="sr-only">QR-Code</span></th></tr></thead>
+        <thead><tr><th scope="col">Quelle</th><th scope="col" class="num">Aufrufe</th><th scope="col" class="num">Besucher</th><th scope="col" class="num">Zur Anmeldung</th><th scope="col" class="num">Conversion</th><th scope="col"><span class="sr-only">QR-Code</span></th></tr></thead>
         <tbody id="t-source"></tbody>
       </table></div>
     </section>
@@ -75,7 +75,7 @@
       <section class="panel" aria-labelledby="ev-title">
         <h2 id="ev-title">Nach Event</h2>
         <div class="table-wrap"><table class="data">
-          <thead><tr><th scope="col">Event</th><th scope="col" class="num">Aufrufe</th><th scope="col" class="num">Anmelde-Klicks</th></tr></thead>
+          <thead><tr><th scope="col">Event</th><th scope="col" class="num">Aufrufe</th><th scope="col" class="num">Zur Anmeldung</th></tr></thead>
           <tbody id="t-event"></tbody>
         </table></div>
       </section>

@@ -11,7 +11,7 @@ const base = new URL("./", location.href);
 const cleanSrc = () => $("#src").value.trim().toLowerCase().replace(/[^a-z0-9-_]+/g, "-").replace(/^-|-$/g, "");
 
 function landingUrl() {
-  const url = new URL(base);
+  const url = new URL($("#via").value ? "go.html" : "./", base);
   const target = $("#target").value;
   const src = cleanSrc();
   if (target) url.searchParams.set("e", target);
@@ -53,7 +53,7 @@ function showCodeStats() {
     Object.assign(document.createElement("strong"), { textContent: row ? row.views : 0 }),
     " Aufrufe · ",
     Object.assign(document.createElement("strong"), { textContent: row ? row.register : 0 }),
-    " Anmelde-Klicks · ",
+    " zur Anmeldung · ",
     Object.assign(document.createElement("a"), { href: "dashboard.html", textContent: "Alle Statistiken" })
   );
 }
@@ -108,6 +108,7 @@ $("#copy").addEventListener("click", async () => {
 });
 
 $("#target").addEventListener("change", draw);
+$("#via").addEventListener("change", draw);
 $("#src").addEventListener("input", draw);
 
 function fillEvents(events) {

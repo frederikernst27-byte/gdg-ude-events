@@ -57,7 +57,15 @@
     <div class="qr-grid">
       <form class="qr-form" id="form" onsubmit="return false">
         <div class="field">
-          <label for="target">Wohin soll der Code führen?</label>
+          <label for="via">Was passiert beim Scannen?</label>
+          <select id="via">
+            <option value="go">Direkt zur Anmeldung auf gdg.community.dev (empfohlen)</option>
+            <option value="">Erst unsere Landingpage zeigen</option>
+          </select>
+          <small>Gezählt wird beides. „Direkt“ geht kurz über unsere Seite, zählt den Scan und leitet sofort weiter.</small>
+        </div>
+        <div class="field">
+          <label for="target">Zu welchem Event?</label>
           <select id="target"><option value="">Immer das nächste Event (empfohlen)</option></select>
         </div>
         <div class="field">
